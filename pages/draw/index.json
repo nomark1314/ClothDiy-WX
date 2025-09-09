@@ -1,0 +1,10 @@
+{
+    "navigationStyle": "custom",
+    "usingComponents": {
+      "t-button": "tdesign-miniprogram/button/button",
+      "t-message": "tdesign-miniprogram/message/message",
+      "nav": "/components/nav",
+      "color-picker": "/components/color-picker/color-picker"
+    }
+  }
+  

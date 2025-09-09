@@ -1,0 +1,59 @@
+<!-- pages/draw/index.wxml -->
+<nav nav-type="title" title-text="创作画布" show-back="true"/>
+
+<view class="draw-root">
+  <!-- 顶部工作栏（固定） -->
+  <view class="workbar">
+    <view class="workbar-left">
+      <t-button size="small" theme="light" bindtap="goBack">返回</t-button>
+    </view>
+    <view class="workbar-right">
+      <t-button size="small" theme="light" bindtap="saveWork">保存</t-button>
+      <t-button size="small" theme="primary" bindtap="goRelease">发布</t-button>
+    </view>
+  </view>
+
+  <!-- 工具栏（固定） -->
+  <view class="toolbar" id="toolbar">
+    <view class="left-group">
+      <view class="tool" bindtap="toggleEraser">
+        <text>{{isEraser ? '橡皮擦' : '画笔'}}</text>
+      </view>
+      <view class="tool" bindtap="importImage">导入图片</view>
+
+      <view class="color-wrap" bindtap="showColorPicker">
+        <view class="color-preview" style="background: {{brushColor}};"></view>
+        <text class="color-label">颜色</text>
+      </view>
+    </view>
+
+    <view class="right-group">
+      <view class="size-control">
+        <text class="size-value">{{brushSize}}px</text>
+        <slider class="size-slider"
+                min="1" max="40" step="1"
+                value="{{brushSize}}"
+                show-value
+                bindchanging="onSizeChanging"
+                bindchange="changeSize"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- canvas：用固定 top + 固定 height（px），width/height 属性用于内部像素分辨率 -->
+  <canvas
+  id="drawCanvasEl"
+  canvas-id="drawCanvas"
+  style="position:absolute; left:0; top:{{canvasTop}}px; width:100%; height:{{canvasCssHeight}}px; background:#ffffff;"
+  width="{{canvasWidthPx}}"
+  height="{{canvasHeightPx}}"
+  bindtouchstart="touchStart"
+  bindtouchmove="touchMove"
+  bindtouchend="touchEnd" />
+
+
+  <!-- 色盘（需提前放好组件） -->
+  <color-picker show="{{showColor}}" bind:change="changeColor" bind:close="closeColorPicker" />
+</view>
+
+<t-message id="t-message" />

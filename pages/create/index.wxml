@@ -1,0 +1,31 @@
+<nav nav-type="title" title-text="创作"></nav>
+
+<!-- 页面顶部显示已连接设备数量 -->
+<view class="device-info">
+  已连接设备：{{enabledDeviceCount}} 个
+</view>
+
+<view class="create-container">
+  <t-pull-down-refresh
+    value="{{enableRefresh}}"
+    bind:refresh="onRefresh"
+    loadingTexts="{{['下拉刷新', '松手刷新', '正在刷新', '刷新完成']}}"
+  >
+    <view class="grid">
+      <!-- 创作按钮 -->
+      <view class="item create" bindtap="createWork">
+        <text>创作作品</text>
+      </view>
+
+      <!-- 已有作品 -->
+      <block wx:for="{{works}}" wx:key="id">
+        <view class="item work-item" bindtap="openWork" data-index="{{index}}">
+          <image src="{{item.cover}}" mode="aspectFill" />
+          <text>{{item.title}}</text>
+        </view>
+      </block>
+    </view>
+  </t-pull-down-refresh>
+</view>
+
+<t-message id="t-message" />

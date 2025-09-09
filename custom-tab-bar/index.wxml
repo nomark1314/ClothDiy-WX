@@ -1,0 +1,18 @@
+<!-- <t-tab-bar 
+  value="{{ value }}"           <!-- 当前选中的 tab 值（与 JS 中 data.value 绑定） -->
+  theme="tag"                   <!-- 主题风格，这里是 "tag"，TDesign 提供多种风格（如 text / tag / icon） -->
+  split="{{ false }}"           <!-- 是否显示上边分割线，这里 false 表示不显示 -->
+  bind:change="handleChange"    <!-- tab 切换事件回调，触发时会带上选中的 value -->
+> -->
+<t-tab-bar value="{{ value }}" theme="tag" split="{{ false }}" bind:change="handleChange">
+    <!-- icon="home"：使用 TDesign 内置图标 "home"。
+    value="home"：唯一标识此 tab（点击后 e.detail.value 就是 home）。 -->
+  <t-tab-bar-item icon="home" value="home">首页</t-tab-bar-item>
+    <!-- badge-props="{{ { count: unreadNum } }}"：设置徽标参数，显示未读消息数。
+    这里用到了你 JS 里的 unreadNum。
+    如果 unreadNum=5，会显示一个小红点“5”。 -->
+  <t-tab-bar-item icon="device" value="device">设备</t-tab-bar-item>
+  <t-tab-bar-item icon="plus" value="create">创作</t-tab-bar-item>
+  <t-tab-bar-item icon="chat" value="message" badge-props="{{ { count: unreadNum } }}">消息</t-tab-bar-item>
+  <t-tab-bar-item icon="user" value="my">我的</t-tab-bar-item>
+</t-tab-bar>

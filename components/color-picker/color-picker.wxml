@@ -1,0 +1,21 @@
+<block>
+  <view wx:if="{{show}}" class="color-picker-overlay">
+    <view class="color-picker-container">
+      <!-- canvas 使用固定大小（px/宽度会随屏幕缩放）-->
+      <canvas canvas-id="colorCanvas" class="color-canvas"
+        bindtouchstart="onTouchStart"
+      />
+      <view class="controls">
+        <view class="selected">
+          <text>已选：</text>
+          <view class="selected-preview" style="background: {{selectedColor}};"></view>
+          <text class="selected-text">{{selectedColor}}</text>
+        </view>
+        <view class="actions">
+          <t-button size="small" theme="light" bindtap="onClose">取消</t-button>
+          <t-button size="small" theme="primary" bindtap="onConfirm">确定</t-button>
+        </view>
+      </view>
+    </view>
+  </view>
+</block>

@@ -1,0 +1,77 @@
+<!-- <nav nav-type="search" /> 是一个微信小程序的自定义组件，它用于显示一个搜索类型的导航栏 -->
+<nav nav-type="search" />
+<view class="home-container">
+  <view class="home-content">
+  <!-- <t-tabs>：这是一个自定义的选项卡组件，用户可以在其中切换不同的内容页。
+        defaultValue="recommend"：设置默认显示的标签页为“推荐”。
+        <t-tab-panel>：每个 t-tab-panel 表示一个标签页，包含标签页的内容。
+        label="推荐"：设置标签页的标签为“推荐”。
+        value="recommend"：设置当前标签页的值为 recommend，用于内部逻辑标识。
+        第二个标签页是“我的关注”，用于显示用户关注的内容。 -->
+    <t-tabs defaultValue="recommend">
+      <t-tab-panel label="推荐" value="recommend">
+      <!-- <t-pull-down-refresh>：这是一个用于实现下拉刷新功能的组件。
+            value="{{enable}}"：enable 是一个绑定的变量，控制刷新功能是否启用。
+            bind:refresh="onRefresh"：绑定了 onRefresh 事件，当用户执行下拉刷新时，触发该事件来处理刷新逻辑。
+            loadingTexts="{{['下拉刷新', '松手刷新', '正在刷新', '刷新完成']}}"：定义了不同的下拉刷新状态时显示的文本。 -->
+        <t-pull-down-refresh
+          value="{{enable}}"
+          bind:refresh="onRefresh"
+          loadingTexts="{{['下拉刷新', '松手刷新', '正在刷新', '刷新完成']}}"
+        >
+        <!-- <view class="home-card-list">：这是一个卡片列表容器，展示卡片内容。
+            <t-swiper>：这是一个轮播图组件，用于显示一系列图片或其他内容。
+            list="{{swiperList}}"：绑定的数据 swiperList 存储了轮播图的内容。
+            navigation="{{ { type: 'dots-bar' } }}"：设置轮播图的导航方式为“点状条形”。
+            height="488rpx" 和 style="width: 340rpx"：设置轮播图的高度和宽度。。-->
+          <view class="home-card-list">
+            <t-swiper
+              list="{{swiperList}}"
+              navigation="{{ { type: 'dots-bar' } }}"
+              height="488rpx"
+              style="width: 340rpx"
+            />
+            <!-- <card>：这是一个自定义卡片组件，用于展示内容。
+            wx:for="{{cardInfo}}"：通过 wx:for 循环渲染卡片数据，每个卡片使用 item 来表示一个数据项。
+            wx:key="index"：设置每个卡片的唯一标识符为 index，有助于优化渲染性能。
+            desc="{{item.desc}}"：显示卡片的描述信息。
+            url="{{item.url}}"：设置卡片的链接。
+            tags="{{item.tags}}"：显示卡片的标签 -->
+            <card
+              wx:for="{{cardInfo}}"
+              wx:key="index"
+              desc="{{item.desc}}"
+              url="{{item.url}}"
+              tags="{{item.tags}}"
+            />
+          </view>
+        </t-pull-down-refresh>
+      </t-tab-panel>
+      <t-tab-panel label="我的关注" value="follow">
+        <view class="home-card-list">
+          <card
+            wx:for="{{focusCardInfo}}"
+            wx:key="index"
+            desc="{{item.desc}}"
+            url="{{item.url}}"
+            tags="{{item.tags}}"
+          />
+        </view>
+      </t-tab-panel>
+    </t-tabs>
+  </view>
+</view>
+
+<view class="home-release">
+<!-- <t-button>：这是一个自定义按钮组件，用于触发发布操作。
+    theme="primary"：设置按钮的主题为主要按钮（通常是蓝色或强调色）。
+    size="large"：设置按钮大小为大。
+    icon="add"：按钮上显示加号图标，表示添加或发布操作。
+    shape="round"：按钮的形状为圆形。
+    bindtap="goRelease"：绑定了 goRelease 事件，点击按钮时触发发布操作 -->
+  <t-button theme="primary" size="large" icon="add" shape="round" bindtap="goRelease">
+    发布
+  </t-button>
+</view>
+<!-- <t-message>：这是一个用于显示消息提示的组件。通常用于显示操作成功、失败等反馈信息。 -->
+<t-message id="t-message" />

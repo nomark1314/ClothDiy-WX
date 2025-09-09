@@ -1,0 +1,78 @@
+@import '/variable.less';
+
+.device-info {
+    height: 80rpx;
+    line-height: 80rpx;
+    text-align: center;
+    font-size: 28rpx;
+    background-color: #f5f5f5;
+  }
+  
+  .create-container {
+    height: calc(100vh - @tab-bar-height);
+    justify-content: center; /* 容器内容水平居中 */
+  }
+  
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* 每个 item 居中排列 */
+    gap: 16rpx;
+  }
+  
+  .item {
+    width: calc(50% - 40rpx); /* 两列布局 */
+    height: 500rpx;
+    background-color: #f5f5f5;
+    border-radius: 8rpx;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .item.create {
+    background-color: #e0f7fa;
+    border: 1rpx dashed #00acc1;
+  }
+  
+  .item.create text {
+    font-size: 30rpx;
+    color: #00acc1;
+  }
+  
+  .item image {
+    width: 100%;
+    height: 140rpx;
+    object-fit: cover;
+  }
+  
+  .item text {
+    margin-top: 8rpx;
+    font-size: 24rpx;
+    text-align: center;
+  }
+  
+  .item.work-item {
+    border: 2px solid #d9d9d9; /* 外框颜色 */
+    border-radius: 8px;        /* 圆角 */
+    padding: 8px;
+    box-sizing: border-box;
+    background-color: #fff;    /* 背景可选 */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1); /* 可选阴影 */
+  }
+  
+  .item.work-item image {
+    width: 100%;
+    height: 100px;
+    border-radius: 6px;
+  }
+  
+  .item.work-item text {
+    display: block;
+    margin-top: 6px;
+    text-align: center;
+    font-size: 14px;
+  }
+  

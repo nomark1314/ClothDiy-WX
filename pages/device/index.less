@@ -1,0 +1,99 @@
+.page {
+    background-color: #f5f5f5;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .device-list {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 450rpx;
+  }
+  
+  .device-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20rpx;
+    background-color: #fff;
+    margin: 12rpx;
+    border-radius: 8rpx;
+  }
+  
+  .device-name {
+    flex: 1;
+    font-size: 28rpx;
+  }
+  
+  .right-area {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+  }
+  
+  .empty {
+    text-align: center;
+    color: #999;
+    padding: 60rpx 20rpx;
+  }
+  
+  .home-release {
+    position: fixed;
+    right: 32rpx;
+    bottom: 200rpx;
+    z-index: 9999;
+  }
+  
+  .add-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    border-radius: 16rpx 16rpx 0 0;
+    padding: 24rpx;
+    padding-bottom: 240rpx;
+    box-shadow: 0 -6rpx 20rpx rgba(0,0,0,0.2);
+  }
+  
+  .panel-header {
+    font-size: 28rpx;
+    font-weight: bold;
+    margin-bottom: 16rpx;
+  }
+  
+  .panel-content {
+    margin-bottom: 14rpx;
+  }
+  
+  .panel-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16rpx;
+  }
+  
+  .switch-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 18rpx;
+  }
+  
+  .list-add-wrap {
+    width: calc(95%);
+    margin: 0 auto; /* 左右自动居中 */
+    margin-top: 10rpx;
+    margin-bottom: 10rpx;
+  }
+  
+  .list-add-btn {
+    background-color: #f0f0f0 !important; /* 灰色背景 */
+    color: #333 !important;               /* 文字颜色 */
+    border: none !important;
+    width: 100% !important;               /* 占满宽度 */
+    text-align: center;
+    border-radius: 12rpx;                 /* 圆角 */
+    box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.1); /* 阴影 */
+    padding: 20rpx 0;                     /* 上下内边距 */
+  }

@@ -1,0 +1,68 @@
+<nav nav-type="title" title-text="设备列表"></nav>
+    <!-- 把添加设备按钮放在列表前面 -->
+    <view class="list-add-wrap" wx:if="{{!showAddPanel}}">
+  <t-button
+  bindtap="scanDevice"
+    theme="default"
+    variant="base"
+    size="large"
+    class="list-add-btn"
+    block
+  >
+    添加设备
+  </t-button>
+</view>
+<view class="page">
+  <!-- 设备列表滚动区域 -->
+  <scroll-view class="device-list" scroll-y="true" scroll-with-animation>
+    <block wx:if="{{devices.length}}">
+      <block wx:for="{{devices}}" wx:key="index" wx:for-item="item" wx:for-index="index">
+        <view class="device-item">
+          <text class="device-name">{{item.name}}</text>
+          <view class="right-area">
+            <t-switch checked="{{item.enabled}}" bind:change="toggleEnabled" data-index="{{index}}" />
+            <t-button size="small" theme="default" shape="round" bindtap="deleteDevice" data-index="{{index}}">
+              删除
+            </t-button>
+          </view>
+        </view>
+      </block>
+    </block>
+
+    <block wx:else>
+      <view class="empty">暂无设备</view>
+    </block>
+  </scroll-view>
+
+  <!-- 底部弹层 -->
+  <view wx:if="{{showAddPanel}}" class="add-panel">
+    <view class="panel-header">
+      扫描到设备：{{scanResult}}
+    </view>
+    <view class="panel-content">
+      <t-input
+        label="设备名:"
+        model:value="{{newName}}"
+        placeholder="{{scanResult ? '请输入设备名（扫描到:'+scanResult+')' : '请输入设备名'}}"
+      />
+
+      <!-- 启用开关和加入列表按钮在同一行 -->
+      <view class="panel-row" style="display:flex; justify-content:space-between; align-items:center; margin-top:16rpx;">
+        <view style="display:flex; align-items:center; gap:8rpx;">
+          <text>启用:</text>
+          <t-switch checked="{{newEnabled}}" bind:change="onNewEnabledChange" />
+        </view>
+
+        <t-button
+          theme="primary"
+          shape="round"
+          size="large"
+          bindtap="joinList"
+          style="width:180rpx; height:68rpx; margin-left: 360rpx;"
+        >
+          加入列表
+        </t-button>
+      </view>
+    </view>
+  </view>
+</view>
